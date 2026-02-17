@@ -34,4 +34,10 @@ public abstract class Account implements Transaction {
     @Override
     public abstract void withdraw(double amount);
 
+    // Override toString agar tampil informasi akun yang benar
+    @Override
+    public String toString() {
+        return "[" + this.getClass().getSimpleName() + "] Account Number: " + accountNumber + ", Balance: " + balance;
+    }
+
 }
