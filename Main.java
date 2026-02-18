@@ -20,12 +20,29 @@ public class Main {
 
             switch (choice) {
                 case 1:
+                    System.out.println("Select Account Type:");
+                    System.out.println("1. Savings Account");
+                    System.out.println("2. Checking Account");
+                    System.out.print("Choice: ");
+                    int type = input.nextInt();
+                    input.nextLine();
+
                     System.out.print("Account Number: ");
                     String accNum = input.nextLine();
                     System.out.print("Initial Balance: ");
                     double bal = input.nextDouble();
                     input.nextLine();
-                    bank.addAccount(new SavingsAccount(accNum, bal));
+
+                    if (type == 1) {
+                        bank.addAccount(new SavingsAccount(accNum, bal));
+                    } else if (type == 2) {
+                        System.out.print("Overdraft Limit: ");
+                        double odLimit = input.nextDouble();
+                        input.nextLine();
+                        bank.addAccount(new CheckingAccount(accNum, bal, odLimit));
+                    } else {
+                        System.out.println("Invalid account type!");
+                    }
                     break;
 
                 case 2:
